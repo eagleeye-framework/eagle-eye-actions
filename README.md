@@ -13,7 +13,10 @@ use the selected service's existing default-disabled startup criteria and stop t
 Gateway uses the verified Gradle JAR at `build/libs/eagle-eye-gateway.jar`. Its
 smoke check calls the health endpoint on loopback. The deploy action packages the
 JAR with the caller's `.github/docker/Dockerfile.runtime` and updates the single
-Gateway Compose service on `backbone`.
+Gateway Compose service on `backbone`. Set `EAGLE_EYE_GATEWAY_ENV_FILE` to a
+server environment file such as `/etc/eagle-eye-gateway/.env`. If the runner
+cannot read that path, deployment reads it through the host Docker daemon into a
+private temporary file and removes it on success or failure.
 
 Run `python3 -m unittest discover -s tests -v` to test mocked deployment flows; the tests
 never deploy or touch a real Docker daemon. Action code and tests change together.
