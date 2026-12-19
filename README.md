@@ -1,7 +1,7 @@
 # Eagle Eye Actions
 
 Shared deployment and startup smoke-check composite actions for Eagle Eye and its
-collector and gateway. Use `deploy` and `smoke` with `service: eagle-eye`, `collector`, or `eagle-eye-gateway`, pinned
+collector and gateway. Use `deploy` and `smoke` with `service: eagle-eye`, `collector`, `eagle-eye-gateway`, or `eagle-eye-frontend`, pinned
 to an immutable commit SHA. The caller must grant contents: read.
 
 Deploy runs the selected service's verified-JAR packaging, host environment read,
@@ -20,3 +20,7 @@ private temporary file and removes it on success or failure.
 
 Run `python3 -m unittest discover -s tests -v` to test mocked deployment flows; the tests
 never deploy or touch a real Docker daemon. Action code and tests change together.
+
+Frontend uses a verified Vite `dist/` artifact and the caller's `nginx.conf` and
+`.github/docker/Dockerfile.runtime`. Smoke serves the build on loopback and stops
+the owned process. Deployment updates only `eagle-eye-frontend` on `backbone`.
