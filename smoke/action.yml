@@ -2,7 +2,7 @@ name: Eagle Eye smoke
 description: Shared smoke behavior for Eagle Eye applications
 inputs:
   service:
-    description: eagle-eye or collector
+    description: eagle-eye, collector, or eagle-eye-gateway
     required: true
 runs:
   using: composite
@@ -14,6 +14,6 @@ runs:
         ACTION_ROOT: ${{ github.action_path }}
       run: |
         case "$ACTION_SERVICE" in
-          eagle-eye|collector) bash "$ACTION_ROOT/$ACTION_SERVICE.sh" ;;
+          eagle-eye|collector|eagle-eye-gateway) bash "$ACTION_ROOT/$ACTION_SERVICE.sh" ;;
           *) echo "Unsupported service" >&2; exit 1 ;;
         esac
